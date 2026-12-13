@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding:0;
+}
+
+h1 {
+     margin-top: 25px;
+     color: #071B2B;
+}
+body {
+    background-color:#167D8D;
+    text-align: center;
+}
+
+.container {
+    height : 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.game {
+    height: 60vmin;
+    width: 60vmin;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap:1vmin;
+}
+
+.box{
+    font-size: 50px;
+    font-weight:500;
+    color:rgb(188, 20, 20);
+    text-align: center;
+    height:18vmin;
+    width:18vmin;
+    border-radius: 1rem;
+    border:none;
+    background-color: #96cbd8;
+    box-shadow: 0 0 1rem rgba(0,0,0,0.5);
+}
+
+#reset-btn {
+    padding: 0.7rem;
+    font-size: 1rem;
+    background-color:#2F39A9;
+    color:rgb(202, 214, 223);
+    border-radius: 1rem;
+    border: none;
+}
+#new-btn{
+    padding: 0.7rem;
+    font-size: 1rem;
+    background-color:#2F39A9;
+    color:rgb(202, 214, 223);
+    border-radius: 1rem;
+    border: none;
+}
+
+.msg{
+    height:100min;
+    display:flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    align-items: center;
+    margin-top:5px;
+    color:rgb(230, 230, 33);
+    font-family: 'Times New Roman', Times, serif;
+    font-size:30px;
+}
+.hide{
+    display :none;
+}
+
+/*------------------------------- Responsive Design -----------------------*/ 
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Heading */
+h1 {
+    margin-top: 25px;
+    color: #071B2B;
+    font-size: clamp(25px, 4vw, 40px);
+}
+
+body {
+    background-color: #167D8D;
+    text-align: center;
+    min-height: 100vh;
+}
+
+/* Game container */
+.container {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Game board */
+.game {
+    width: min(60vmin, 450px);
+    aspect-ratio: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1.5vmin;
+}
+
+/* Individual boxes */
+.box {
+    font-size: clamp(25px, 7vmin, 50px);
+    font-weight: 500;
+    color: rgb(188, 20, 20);
+    text-align: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 1rem;
+    border: none;
+    background-color: #96cbd8;
+    box-shadow: 0 0 1rem rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+
+/* Buttons */
+#reset-btn,
+#new-btn {
+    padding: 0.7rem 1.2rem;
+    font-size: 1rem;
+    background-color: #2F39A9;
+    color: rgb(202, 214, 223);
+    border-radius: 1rem;
+    border: none;
+    cursor: pointer;
+    margin: 8px;
+}
+
+#reset-btn:hover,
+#new-btn:hover {
+    background-color: #202a85;
+}
+
+/* Message */
+.msg {
+    min-height: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5px;
+    color: rgb(230, 230, 33);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: clamp(20px, 4vw, 30px);
+}
+
+.hide {
+    display: none;
+}
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+
+    .container {
+        min-height: 65vh;
+    }
+
+    .game {
+        width: min(75vw, 420px);
+        gap: 2vmin;
+    }
+
+    .box {
+        border-radius: 12px;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+
+    h1 {
+        margin-top: 20px;
+        font-size: 28px;
+    }
+
+    .container {
+        min-height: 60vh;
+        padding: 15px;
+    }
+
+    .game {
+        width: min(88vw, 360px);
+        gap: 2.5vmin;
+    }
+
+    .box {
+        font-size: 12vw;
+        border-radius: 10px;
+    }
+
+    #reset-btn,
+    #new-btn {
+        font-size: 14px;
+        padding: 0.65rem 1rem;
+    }
+
+    .msg {
+        font-size: 22px;
+        padding: 5px;
+    }
+}
+
+/* Very small mobile */
+@media screen and (max-width: 350px) {
+
+    .game {
+        width: 90vw;
+    }
+
+    .box {
+        border-radius: 7px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+
+/* Game Over Screen */
+
+body.game-over::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 108, 91, 0.88);
+    z-index: 10;
+}
+
+body.game-over .container,
+body.game-over #reset-btn {
+    visibility: hidden;
+}
+
+body.game-over .msg {
+    display: flex;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    margin: 0;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: clamp(22px, 5vw, 55px);
+    font-weight: bold;
+    z-index: 11;
+}
+
+body.game-over #new-btn {
+    display: block;
+    position: fixed;
+    top: calc(50% + 75px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 11;
+}
